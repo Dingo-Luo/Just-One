@@ -1,0 +1,33 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "game": {
+      ".read": "auth != null",
+      ".write": "auth != null && data.child('hostId').val() === auth.uid",
+      "hostId": {
+        ".write": "auth != null && !data.exists() && newData.val() === auth.uid"
+      },
+      "players": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['name', 'teamId', 'joinedAt'])",
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30" },
+          "teamId": { ".validate": "newData.isString() && root.child('game/teams').child(newData.val()).exists()" },
+          "joinedAt": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      },
+      "round": {
+        "clues": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('game/round/assignments').child($uid).exists() && root.child('game/round/assignments').child($uid).child('guesser').val() === false && root.child('game/round/phase').val() === 'submission' && now < root.child('game/round/endsAt').val()",
+            ".validate": "newData.hasChildren(['word'])",
+            "word": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
