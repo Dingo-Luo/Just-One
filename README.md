@@ -1,4 +1,4 @@
-# One Christmas Clue
+# Just One
 
 A phone-friendly, team version of Just One for an in-person Christmas games night. Static frontend for GitHub Pages; Firebase Realtime Database syncs phones. No build step or npm dependencies.
 
