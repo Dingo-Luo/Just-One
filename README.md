@@ -11,7 +11,7 @@ A phone-friendly, team version of Just One for an in-person Christmas games nigh
 5. At 60 seconds, or when the host closes submissions, each team sees its own surviving clue list, including its guesser. Exact duplicates are all removed, ignoring case. Duplicate checking is within each team.
 6. Guessers say their answers out loud. The host awards one point to any deserving teams, can undo an award, and starts the next word. No answer entry or automatic scoring.
 
-All 22 supplied Christmas answers are included, without category hints. The host can edit the list. Joins during an active round take effect next round. Reloading preserves a player's identity through Firebase's anonymous browser session. Keep the same browser and avoid private browsing for the host.
+All 22 supplied Christmas answers are included, with category hints for the host, clue-givers, and guessers. The host can edit the list. Joins during an active round take effect next round. Reloading preserves a player's identity through Firebase's anonymous browser session. Keep the same browser and avoid private browsing for the host.
 
 ## Firebase setup
 

@@ -20,3 +20,8 @@ export function finalClues(round,teamId){
  return entries.filter(([id,entry])=>counts[normalize(entry.word)]===1&&!round.excluded?.[id]).map(([,entry])=>entry.word).sort((a,b)=>a.localeCompare(b));
 }
 export function revealed(round,now=Date.now()){return !!round&&(round.phase==='reveal'||now>=round.endsAt);}
+
+export function categoryFor(word){
+ const index=WORDS.findIndex(answer=>normalize(answer)===normalize(word));
+ return index<0?'Custom word':index<8?'Christmas Movies':index<14?'Christmas Food':'Christmas Songs';
+}
