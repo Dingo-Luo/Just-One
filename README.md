@@ -8,7 +8,7 @@ A phone-friendly, team version of Just One for an in-person Christmas games nigh
 2. The host creates teams. Players open the same address without `#host`, enter their names, and select a team. Without teams, the page waits for the host.
 3. Each team needs at least two players. Three or more gives a better clue game. The host chooses an answer and starts a round.
 4. A guesser is selected separately for each team. The player with the fewest previous guessing turns is selected, with joining order breaking ties. Everyone else sees the answer and submits one word. The guesser sees only a waiting screen.
-5. At 60 seconds, or when the host closes submissions, each team sees its own surviving clue list, including its guesser. Exact duplicates are all removed, ignoring case. Duplicate checking is within each team.
+5. At 60 seconds, or when the host closes submissions, players wait while the host reviews each team’s clues. The host hides invalid entries and presses **Reveal clues to all teams**. Only then does each team, including its guesser, see its surviving clue list. Exact duplicates are all removed, ignoring case. Duplicate checking is within each team.
 6. Guessers say their answers out loud. The host awards one point to any deserving teams, can undo an award, and starts the next word. No answer entry or automatic scoring.
 
 All 22 supplied Christmas answers are included, with category hints for the host, clue-givers, and guessers. The host can edit the list. Joins during an active round take effect next round. Reloading preserves a player's identity through Firebase's anonymous browser session. Keep the same browser and avoid private browsing for the host.
@@ -43,9 +43,9 @@ Run `npm test` for clue validation, duplicate removal, team isolation, and revea
 
 ## Clue rules
 
-Only one word, using letters and optional internal apostrophes. No numbers, spaces, or symbols. Words that occur in the target are rejected automatically. Other forms of the target, translations, equivalent clues, and sound tricks require host judgment. After revealing, use **Review submitted clues → Hide** to remove invalid entries. This updates the team's list live. Missing submissions simply contribute no clue.
+Only one word, using letters and optional internal apostrophes. No numbers, spaces, or symbols. Words that occur in the target are rejected automatically. Other forms of the target, translations, equivalent clues, and sound tricks require host judgment. During the required host review, use **Review submitted clues → Hide** to remove invalid entries. This updates the team's list live. Missing submissions simply contribute no clue.
 
-Timer deadlines use Firebase's clock offset, so all connected devices reveal from the same deadline. Database rules reject late submissions even when a backgrounded phone pauses its timer. Reconnection refreshes game state; wait for a saved-clue message before assuming a submission was received. Internet access is required for multi-phone play.
+Timer deadlines use Firebase's clock offset, so submissions close at the same deadline on all connected devices; clues remain hidden until the host reveals them. Database rules reject late submissions even when a backgrounded phone pauses its timer. Reconnection refreshes game state; wait for a saved-clue message before assuming a submission was received. Internet access is required for multi-phone play.
 
 ## Validation status
 

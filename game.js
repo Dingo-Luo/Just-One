@@ -19,7 +19,8 @@ export function finalClues(round,teamId){
  for(const [,entry] of entries) counts[normalize(entry.word)]=(counts[normalize(entry.word)]||0)+1;
  return entries.filter(([id,entry])=>counts[normalize(entry.word)]===1&&!round.excluded?.[id]).map(([,entry])=>entry.word).sort((a,b)=>a.localeCompare(b));
 }
-export function revealed(round,now=Date.now()){return !!round&&(round.phase==='reveal'||now>=round.endsAt);}
+export function revealed(round){return round?.phase==='reveal';}
+export function submissionsClosed(round,now=Date.now()){return !!round&&(round.phase!=='submission'||now>=round.endsAt);}
 
 export function categoryFor(word){
  const index=WORDS.findIndex(answer=>normalize(answer)===normalize(word));
